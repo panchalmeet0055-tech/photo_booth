@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaBooth | Cute Korean Photo Booth</title>
+
+    <style>
+    </style>
+    <meta name="description" content="A cute Korean-style aquatic photo booth experience.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syne:wght@700;800&family=Gaegu:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="booth-body">
+    <div id="loader">
+        <div class="loader-content">
+            <span class="loader-text">AQUABOOTH</span>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="aquatic-bg-wrapper">
+        <img src="aquatic_bg.png" class="bg-img" alt="background">
+        <div id="bubbles-container"></div>
+    </div>
+
+
+    <div class="app-container">
+        <header>
+            <h1 class="booth-logo">AQUA <span>BOOTH</span></h1>
+            <p class="subtitle">Click cute memories under the sea ✨</p>
+        </header>
+
+        <main class="booth-layout">
+            <!-- Left: Camera Section -->
+            <section class="camera-panel">
+                <div class="video-wrapper">
+                    <video id="webcam" autoplay playsinline></video>
+                    <div id="vibe-overlay" class="vibe-overlay"></div>
+                    <div id="countdown" class="overlay-text"></div>
+                    <div id="flash" class="flash-effect"></div>
+                    <canvas id="capture-canvas" style="display:none;"></canvas>
+                </div>
+
+                <!-- NEW: Filter & Sticker Menu -->
+                <div class="control-group">
+                    <label>Vibe:</label>
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-vibe="none">Fresh</button>
+                        <button class="filter-btn" data-vibe="pink">Pink</button>
+                        <button class="filter-btn" data-vibe="blue">Sea</button>
+                        <button class="filter-btn" data-vibe="dark">Night</button>
+                    </div>
+                </div>
+    </div>
+
+    <!-- Customization Panel (Post-Capture) -->
+    <div id="custom-panel" class="custom-panel" style="display:none;">
+        <h3>Customize your photo strip</h3>
+
+        <div class="control-group">
+            <label>Frame colour</label>
+            <div class="color-grid-buttons">
+                <button class="frame-btn active" data-color="#ffffff">White</button>
+                <button class="frame-btn" data-color="#1a1a1a">Black</button>
+                <button class="frame-btn" data-color="#ffb7c5">Pink</button>
+                <button class="frame-btn" data-color="#b8e994">Green</button>
+                <button class="frame-btn" data-color="#4a90e2">Blue</button>
+                <button class="frame-btn" data-color="#ffeaa7">Yellow</button>
+                <button class="frame-btn" data-color="#a29bfe">Purple</button>
+                <button class="frame-btn" data-color="#800000">Maroon</button>
+                <button class="frame-btn" data-color="#800020">Burgundy</button>
+                <div class="custom-color-container">
+                    <span>Custom:</span>
+                    <input type="color" id="custom-color-picker" class="custom-color-input">
+                </div>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label>Stickers</label>
+            <div class="sticker-grid-buttons">
+                <button class="sticker-btn active" data-theme="none">No Stickers</button>
+                <button class="sticker-btn" data-theme="girlypop">1.</button>
+                <button class="sticker-btn" data-theme="cute">2.</button>
+                <button class="sticker-btn" data-theme="jellycat">3.</button>
+                <button class="sticker-btn" data-theme="mofusand">4.</button>
+                <button class="sticker-btn" data-theme="shinchan">5.</button>
+                <button class="sticker-btn" data-theme="miffy">6.</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="booth-controls">
+        <div class="mode-selector">
+            <button class="mode-btn active" data-count="4">4 Cuts</button>
+            <button class="mode-btn" data-count="8">8 Cuts</button>
+        </div>
+        <button id="start-btn" class="main-cta">START SHOOTING</button>
+        <button id="download-btn" class="secondary-cta" style="display:none;">SAVE STRIP</button>
+    </div>
+    </section>
+
+    <!-- Right: Film Strip Preview -->
+    <section class="preview-panel">
+        <div class="film-strip" id="film-strip">
+            <div class="strip-header">
+                <span class="strip-title">AQUABOOTH</span>
+                <span class="strip-date">2026.02.27</span>
+            </div>
+            <div class="photo-slots" id="photo-slots">
+                <!-- Slots will be generated here -->
+            </div>
+            <div class="strip-footer">
+                <img src="cute_fish.png" class="mini-fish" alt="fish">
+                <span>MADE WITH LOVE</span>
+            </div>
+        </div>
+    </section>
+    </main>
+    </div>
+
+    <footer class="app-footer">
+        <p>AQUATIC PHOTO BOOTH ENGINE v1.0</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
